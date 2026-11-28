@@ -4,6 +4,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ThemeProvider } from "#/context/themeProvider";
 import Lenis from "lenis";
 import appCss from "../styles.css?url";
+import favicon from "../../favicon.png";
 import { useEffect } from "react";
 
 export const Route = createRootRoute({
@@ -41,8 +42,8 @@ export const Route = createRootRoute({
       },
       {
         rel: "icon",
-        type: "image/svg+xml",
-        href: "/favicon.png",
+        type: "image/png",
+        href: favicon,
       },
     ],
   }),
