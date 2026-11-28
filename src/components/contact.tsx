@@ -71,7 +71,7 @@ export const Contact = () => {
         </div>
         <div className="flex gap-3 lg:text-xl font-medium">
           {socials.map((social) => (
-            <a href={social.link} key={social.id}>
+            <a href={social.link} key={social.id} target="_blank">
               <RollingText className="hover:text-primary">
                 {social.name}
               </RollingText>
