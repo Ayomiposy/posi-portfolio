@@ -39,11 +39,10 @@ const DEFAULT_TABS: GalleryTab[] = [
         title: "Brand Mason",
         description: `Implemented a responsive corporate website from
 designs supplied by a UI/UX designer, translating the approved visual
-direction into an interactive frontend experience. Contribution: -
+direction into an interactive frontend experience. 
 Collaborated with the UI/UX designer to understand the designs and page
-flow. - Built reusable layouts and responsive navigation. - Implemented
-interactive service sections, image galleries and leadership profiles. -
-Integrated a server-side contact form using Resend. - Added SEO and
+flow, built reusable layouts and responsive navigation, implemented
+interactive service sections, image galleries and leadership profiles, integrated a server-side contact form using Resend and added SEO and
 social-sharing metadata.`,
         stack: [
           "React",
@@ -60,30 +59,60 @@ social-sharing metadata.`,
       },
       {
         title: "Codix Bio",
-        description:
-          "Short description of what this project is and what you did.",
-        stack: ["React", "TypeScript", "Figma"],
+        description: `Built the frontend for a charity foundation website in
+collaboration with a designer, contributing design direction and
+implementing an engaging responsive experience.  Worked
+with a designer on the visual direction and website flow, implemented
+responsive pages and interactive sections, added motion and image
+transitions with Framer Motion, built a multi-step form and integrated
+serverless email workflows with Resend and supported email delivery with
+PDF attachment functionality.`,
+        stack: [
+          "React",
+          "JavaScript",
+          "React Router",
+          "TailwindCSS",
+          "Framer Motion",
+          "Resend",
+        ],
         links: [
-          { label: "Visit now", href: "https://example.com" },
-          { label: "GitHub", href: "https://github.com" },
+          { label: "Visit now", href: "https://codix-charity-six.vercel.app" },
+          {
+            label: "GitHub",
+            href: "https://github.com/Ayomiposy/codixCharity",
+          },
         ],
       },
       {
         title: "TEC",
-        description:
-          "Short description of what this project is and what you did.",
-        stack: ["Next.js", "Tailwind CSS", "Sanity"],
-        links: [{ label: "Visit now", href: "https://example.com" }],
+        description: `Designed and developed a responsive website for an inclusive
+education organisation. Used visual references from Behance to shape the
+visual direction, then translated those ideas into a functional website.
+`,
+        stack: ["React", "TanStack Start", "Resend", "Tailwind CSS"],
+        links: [
+          { label: "Visit now", href: "https://theenabledchild.vercel.app" },
+          {
+            label: "GitHub",
+            href: "https://github.com/Ayomiposy/theenabledchild",
+          },
+        ],
       },
       {
         title: "DevFriendly",
-        description:
-          "Short description of what this project is and what you did.",
+        description: `A developer
+portfolio and blog application built as a capstone project, focused on
+reusable frontend architecture, routing and content presentation.`,
         stack: ["React", "Node.js", "PostgreSQL"],
         links: [
-          { label: "Visit now", href: "https://example.com" },
-          { label: "Case study", href: "/case-studies/devfriendly" },
-          { label: "GitHub", href: "https://github.com" },
+          {
+            label: "Visit now",
+            href: "https://dev-friendly-frontend.vercel.app",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/Ayomiposy/DevFriendly-frontend",
+          },
         ],
       },
     ]),
@@ -144,8 +173,11 @@ export default function Project({
   }, [sel]);
 
   return (
-    <section className="container grid min-h-screen grid-rows-[auto_1fr] gap-8 bg-background pb-[clamp(32px,8vh,56px)] text-foreground">
-      <h2 className="pt-12 font-chillax-medium text-4xl sm:text-5xl lg:pt-30 lg:text-6xl">
+    <section
+      id="work"
+      className="container scroll-mt-24 grid min-h-screen grid-rows-[auto_1fr] gap-8 bg-background pb-[clamp(32px,8vh,56px)] text-foreground"
+    >
+      <h2 className="pt-12 font-chillax-medium sm:text-3xl lg:pt-30 lg:text-4xl text-primary">
         My Projects
       </h2>
 

@@ -2,8 +2,9 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ThemeProvider } from "#/context/themeProvider";
-
+import Lenis from "lenis";
 import appCss from "../styles.css?url";
+import { useEffect } from "react";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -16,7 +17,21 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "TanStack Start Starter",
+        title: "Ayomiposi | Frontend Developer — React & TypeScript ",
+      },
+      {
+        name: "description",
+        content:
+          "Explore the portfolio of Ayomiposi, a Frontend Developer focused on React and TypeScript. View selected web projects, skills, and writing.",
+      },
+      {
+        name: "twitter:title",
+        content: "Ayomiposi | Frontend Developer — React & TypeScript",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Explore frontend projects, skills, and writing by Ayomiposi, a React and TypeScript Developer.",
       },
     ],
     links: [
@@ -30,6 +45,26 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 2.5,
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
   return (
     <html lang="en">
       <head>
