@@ -114,6 +114,6 @@ body {
 }
 
 .container {
-  max-width: 70vw;
-  margin: 0 auto;
+  width: min(90vw, 75rem);
+  margin-inline: auto;
 }

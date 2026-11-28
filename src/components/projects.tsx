@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
+import projectOne from "../../images/project-1.png";
+import projectTwo from "../../images/project-2.png";
+import projectThree from "../../images/project-3.png";
+import projectFour from "../../images/project-4.png";
 
 export type ProjectLink = {
   label: string;
@@ -22,11 +26,12 @@ export type GalleryTab = { id: string; label: string; images: GalleryImage[] };
 
 type ProjectInput = Omit<GalleryImage, "src" | "alt"> & { src?: string };
 
-// src defaults to /images/<prefix>-<number>.png. Pass `src` to override it.
-const make = (prefix: string, items: ProjectInput[]): GalleryImage[] =>
+const projectImages = [projectOne, projectTwo, projectThree, projectFour];
+
+const make = (items: ProjectInput[]): GalleryImage[] =>
   items.map((p, i) => ({
     ...p,
-    src: p.src ?? `/images/${prefix}-${i + 1}.png`,
+    src: p.src ?? projectImages[i],
     alt: p.title,
   }));
 
@@ -34,7 +39,7 @@ const DEFAULT_TABS: GalleryTab[] = [
   {
     id: "projects",
     label: "Project",
-    images: make("project", [
+    images: make([
       {
         title: "Brand Mason",
         description: `Implemented a responsive corporate website from
@@ -154,9 +159,8 @@ export default function Project({
 }: {
   tabs?: GalleryTab[];
 }) {
-  const [activeId, setActiveId] = useState(tabs[0].id);
   const [sel, setSel] = useState<Selected | null>(null);
-  const active = tabs.find((t) => t.id === activeId) ?? tabs[0];
+  const active = tabs[0];
   const close = () => setSel(null);
 
   // Esc closes the panel and the page behind stops scrolling
@@ -185,7 +189,7 @@ export default function Project({
         <AnimatePresence mode="wait">
           <motion.ul
             key={active.id}
-            className="m-0 flex w-full min-w-0 list-none flex-col gap-3 p-0 lg:grid lg:grid-cols-4 lg:gap-[clamp(8px,1.2vw,14px)]"
+            className="m-0 grid w-full min-w-0 list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[clamp(8px,1.2vw,14px)]"
             variants={list}
             initial="hidden"
             animate="show"
@@ -287,7 +291,7 @@ export default function Project({
                 <motion.div
                   layoutId={`card-${sel.img.src}`}
                   transition={fly}
-                  className="h-100 w-full flex-none overflow-hidden"
+                  className="h-[clamp(12rem,55vw,25rem)] w-full flex-none overflow-hidden"
                 >
                   <img
                     className="block size-full object-cover"

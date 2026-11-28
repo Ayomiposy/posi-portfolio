@@ -33,9 +33,9 @@ export const About = () => {
         About
       </h2>
       {/* <div></div> */}
-      <div className="flex flex-col flex-4 pb-30 pt-10 gap-15">
+      <div className="flex flex-col gap-10 pb-20 pt-10 sm:gap-15 sm:pb-30">
         <div className="items-start max-w-6xl">
-          <p className="lg:text-6xl/tight text-5xl/tight font-chillax-regular">
+          <p className="text-[clamp(2rem,7vw,3.75rem)] leading-tight font-chillax-regular">
             I turn ideas into responsive experiences that feel
             <span className="text-primary font-chillax-medium">
               {" "}
@@ -58,20 +58,23 @@ export const About = () => {
           </p>
         </div>
       </div>
-      <div className="flex-4 h-full flex flex-col lg:flex-row gap-10 border-t border-b mb-20 border-amber-500/50">
+      <div className="mb-20 flex h-full flex-col gap-8 border-y border-amber-500/50 sm:gap-10 lg:flex-row">
         <div className="flex-1">
-          <h3 className="font-chillax-medium text-3xl pt-10 text-primary">
+          <h3 className="pt-8 font-chillax-medium text-2xl text-primary sm:pt-10 sm:text-3xl">
             Capabilities
           </h3>
         </div>
         <div className="flex2">
           {stack.map((item) => (
-            <div className="grid grid-cols-[4rem_1.3fr_2fr] gap-10 py-4 items-center border-t-amber-500/50 border-t-[0.5px] hover:scale-101 cursor-pointer transition-all duration-300 ease-in-out">
+            <div
+              key={item.id}
+              className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 border-t-[0.5px] border-t-amber-500/50 py-4 transition-all duration-300 ease-in-out sm:grid-cols-[4rem_1.3fr_2fr] sm:gap-6 lg:gap-10"
+            >
               <p className="min-w-0 text-sm font-chillax-medium text-primary">
                 {item.id}
               </p>
               <p className="min-w-0 font-chillax-medium">{item.title}</p>
-              <p className="text-sm min-w-0 font-chillax-medium ">
+              <p className="col-start-2 min-w-0 text-sm font-chillax-medium sm:col-start-auto">
                 {item.stack}
               </p>
             </div>

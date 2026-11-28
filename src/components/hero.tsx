@@ -101,10 +101,10 @@ export default function Hero({
     <section
       ref={wrapRef}
       className="relative bg-background"
-      style={{ height: `${n * 100}vh` } as CSSProperties}
+      style={{ height: `${n * 100}svh` } as CSSProperties}
     >
-      <div className="sticky top-0 h-screen overflow-hidden bg-background">
-        <div className="pointer-events-none absolute inset-x-0 top-50 z-50">
+      <div className="sticky top-0 h-svh overflow-hidden bg-background">
+        <div className="pointer-events-none absolute inset-x-0 top-20 z-50 sm:top-32">
           <div className="container pointer-events-auto mx-auto flex items-center justify-between font-chillax-medium text-foreground">
             <div className="flex gap-4 items-center">
               <div className="flex size-2 items-center justify-center rounded-full bg-emerald-500/30 shadow-2xl">
@@ -177,7 +177,7 @@ export default function Hero({
                   <span className="mb-4 inline-block text-[13px] font-semibold tracking-[0.14em] text-primary">
                     0{i + 1} / 0{n}
                   </span>
-                  <h1 className="mb-4 font-chillax-medium text-7xl font-extrabold leading-[1.02] tracking-[-0.02em]">
+                  <h1 className="mb-4 break-words font-chillax-medium text-[clamp(2.5rem,10vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
                     {p.title}
                   </h1>
                   <p className="mb-7 max-w-[480px] text-[clamp(15px,1.6vw,18px)] leading-[1.55] opacity-85">

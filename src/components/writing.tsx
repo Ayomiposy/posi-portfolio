@@ -20,14 +20,19 @@ export const Publications = () => {
       </h2>
       <div className="flex-4 h-full">
         {publication.map((item) => (
-          <a href={item.link} key={item.title} target="_blank">
-            <div className="flex flex-col lg:flex-row justify-between gap-10 py-10 border-t-amber-500/50 border-t-[0.5px] hover:scale-101 cursor-pointer transition-all duration-300 ease-in-out">
+          <a
+            href={item.link}
+            key={item.title}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="flex flex-col justify-between gap-4 border-t-[0.5px] border-t-amber-500/50 py-8 transition-all duration-300 ease-in-out hover:scale-[1.01] sm:flex-row sm:gap-10 sm:py-10">
               <div className="flex-1">
                 <p className="text-sm">{item.platform}</p>
               </div>
 
-              <div className="w-fit flex-3">
-                <h3 className="text-4xl/tight lg:text-5xl/normal hover:text-primary hover:scale-103 font-chillax-medium transition-all duration-300 ease-in-out">
+              <div className="min-w-0 flex-1">
+                <h3 className="break-words font-chillax-medium text-3xl/tight transition-all duration-300 ease-in-out hover:text-primary hover:scale-[1.03] sm:text-4xl/tight lg:text-5xl/normal">
                   {item.title}
                 </h3>
               </div>

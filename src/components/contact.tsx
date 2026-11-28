@@ -44,9 +44,9 @@ export const Contact = () => {
       <h2 className="font-chillax-medium text-primary sm:text-3xl lg:text-4xl flex-1">
         Contact
       </h2>
-      <div className="flex flex-col flex-4 pb-40 border-b border-amber-500/50 pt-10 gap-15">
+      <div className="flex flex-col gap-10 border-b border-amber-500/50 pb-24 pt-10 sm:gap-15 sm:pb-40">
         <div className="items-start max-w-6xl">
-          <p className="lg:text-7xl/tight text-5xl/tight font-chillax-semibold">
+          <p className="text-[clamp(2.25rem,8vw,4.5rem)] leading-tight font-chillax-semibold">
             Have a very solid and thoughtful product you want to build?
             <span className="text-primary font-chillax-medium">
               {" "}
@@ -64,14 +64,14 @@ export const Contact = () => {
         </div>
       </div>
       {/* Footer */}
-      <div className="flex flex-col lg:flex-row justify-between gap-2 pt-10 pb-2">
-        <div className="flex gap-5 text-2xl font-bold text-primary">
+      <div className="flex flex-col justify-between gap-4 pt-8 pb-2 sm:flex-row sm:gap-2 sm:pt-10">
+        <div className="flex gap-5 text-xl font-bold text-primary sm:text-2xl">
           <p>LAGOS</p>
           <p>{time}</p>
         </div>
-        <div className="flex gap-3 lg:text-xl font-medium">
+        <div className="flex flex-wrap gap-x-3 gap-y-2 font-medium sm:gap-4 sm:text-xl">
           {socials.map((social) => (
-            <a href={social.link} key={social.id} target="_blank">
+            <a href={social.link} key={social.name} target="_blank" rel="noopener noreferrer">
               <RollingText className="hover:text-primary">
                 {social.name}
               </RollingText>
