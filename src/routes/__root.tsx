@@ -34,6 +34,14 @@ export const Route = createRootRoute({
         content:
           "Explore frontend projects, skills, and writing by Ayomiposi, a React and TypeScript Developer.",
       },
+      {
+        property: "og:url",
+        content: "https://posi-portfolio.vercel.app/",
+      },
+      {
+        rel: "canonical",
+        href: "https://posi-portfolio.vercel.app/",
+      },
     ],
     links: [
       {
